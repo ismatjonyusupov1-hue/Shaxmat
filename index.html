@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oltin Toj - Shaxmat Klubi</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: { 100: '#fcf6ba', 300: '#f5d67b', 500: '#e5b945', 700: '#bf953f', 900: '#8c6b23' },
+                        dark: { bg: '#050505', surface: '#121212' }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'], playfair: ['Playfair Display', 'serif'], sans: ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c)',
+                        'red-gradient': 'linear-gradient(to bottom right, #450a0a, #7f1d1d, #991b1b)',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'zoom-in': 'zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                        'pulse-glow': 'pulseGlow 2s infinite',
+                    },
+                    keyframes: {
+                        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-10px)' } },
+                        zoomIn: { '0%': { opacity: '0', transform: 'scale(0.95) translateY(10px)' }, '100%': { opacity: '1', transform: 'scale(1) translateY(0)' } },
+                        pulseGlow: { '0%, 100%': { filter: 'drop-shadow(0 0 15px rgba(229,185,69,0.4))' }, '50%': { filter: 'drop-shadow(0 0 35px rgba(229,185,69,0.9))' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #050505; color: #ffffff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .text-gold-gradient { background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .glass-panel { background: rgba(18, 18, 18, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(229, 185, 69, 0.15); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); }
+        .red-glass-panel { background: rgba(20, 0, 0, 0.9); backdrop-filter: blur(12px); border: 1px solid rgba(220, 38, 38, 0.4); box-shadow: 0 8px 32px 0 rgba(153, 27, 27, 0.6); }
+        .d-none { display: none !important; }
+        .view-section { width: 100%; min-height: 80vh; }
+        .bg-chess { background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e5b945' fill-opacity='0.03'%3E%3Cpath d='M30 30h30v30H30zM0 0h30v30H0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+        
+        .btn-gold-4d {
+            background: linear-gradient(to bottom, #e5b945, #bf953f);
+            color: #000;
+            border: 1px solid #fcf6ba;
+            box-shadow: 0 8px 0 #8c6b23, 0 15px 20px rgba(0,0,0,0.4);
+            transition: all 0.15s ease;
+            position: relative;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .btn-gold-4d:active {
+            transform: translateY(8px);
+            box-shadow: 0 0 0 #8c6b23, 0 5px 10px rgba(0,0,0,0.4);
+        }
+        
+        .btn-red-4d {
+            background: linear-gradient(to bottom, #dc2626, #991b1b);
+            color: #fff;
+            border: 1px solid #ef4444;
+            box-shadow: 0 8px 0 #7f1d1d, 0 15px 20px rgba(0,0,0,0.4);
+            transition: all 0.15s ease;
+            position: relative;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .btn-red-4d:active {
+            transform: translateY(8px);
+            box-shadow: 0 0 0 #7f1d1d, 0 5px 10px rgba(0,0,0,0.4);
+        }
+
+        .card-4d {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 0 #8c6b23, 0 20px 30px rgba(0,0,0,0.7);
+            background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+            border: 1px solid #bf953f;
+        }
+        .card-4d:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 0 #e5b945, 0 30px 40px rgba(229,185,69,0.3);
+            border-color: #fcf6ba;
+        }
+        
+        .card-red-4d {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 0 #7f1d1d, 0 20px 30px rgba(0,0,0,0.7);
+            background: linear-gradient(145deg, #2a0808, #140000);
+            border: 1px solid #991b1b;
+        }
+        .card-red-4d:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 0 #dc2626, 0 30px 40px rgba(220,38,38,0.4);
+            border-color: #ef4444;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #050505; }
+        ::-webkit-scrollbar-thumb { background: #bf953f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e5b945; }
+        
+        .tg-feed-item { position: relative; padding-left: 25px; }
+        .tg-feed-item::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, #bf953f, transparent); }
+        .crown-btn { cursor: pointer; transition: all 0.3s ease; }
+        .crown-btn:hover { transform: scale(1.15) translateY(-5px); }
+
+        #splash-screen { position: fixed; inset: 0; background: #050505; z-index: 9999; display: flex; justify-content: center; align-items: center; overflow: hidden; transition: opacity 0.8s ease, visibility 0.8s; }
+        .splash-img { width: 280px; height: 280px; border-radius: 50%; object-fit: cover; border: 6px solid #e5b945; box-shadow: 0 0 60px rgba(229,185,69,0.9); position: relative; z-index: 10; animation: pulseGlow 2s infinite; }
+        .floating-piece { position: absolute; color: rgba(229,185,69,0.15); z-index: 5; }
+        @keyframes floatAround {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(60px, -80px) rotate(25deg); }
+            66% { transform: translate(-50px, 40px) rotate(-20deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        .piece-1 { top: 10%; left: 10%; font-size: 6rem; animation: floatAround 8s infinite ease-in-out; }
+        .piece-2 { top: 60%; left: 20%; font-size: 9rem; animation: floatAround 12s infinite ease-in-out reverse; }
+        .piece-3 { top: 20%; right: 15%; font-size: 8rem; animation: floatAround 10s infinite ease-in-out; }
+        .piece-4 { top: 65%; right: 10%; font-size: 7rem; animation: floatAround 9s infinite ease-in-out reverse; }
+        .piece-5 { top: 40%; left: 5%; font-size: 5rem; animation: floatAround 11s infinite ease-in-out; }
+        .piece-6 { top: 80%; right: 35%; font-size: 6rem; animation: floatAround 7s infinite ease-in-out reverse; }
+        
+        #splash-screen { position: fixed; inset: 0; background: rgba(5,5,5,0.92); backdrop-filter: blur(8px); z-index: 9999; display: flex; justify-content: center; align-items: center; overflow: hidden; transition: opacity 0.8s ease, visibility 0.8s; }
+    </style>
+</head>
+<body class="bg-dark-bg bg-chess text-gray-300 min-h-screen flex flex-col relative selection:bg-gold-500 selection:text-black">
+
+    <!-- GLOBAL FLOATING PIECES (Sayt davomida uchib yuruvchi toshlar) -->
+    <div class="fixed inset-0 pointer-events-none z-[1] overflow-hidden opacity-30">
+        <i class="fas fa-chess-king floating-piece piece-1"></i>
+        <i class="fas fa-chess-knight floating-piece piece-2"></i>
+        <i class="fas fa-chess-queen floating-piece piece-3"></i>
+        <i class="fas fa-chess-rook floating-piece piece-4"></i>
+        <i class="fas fa-chess-bishop floating-piece piece-5"></i>
+        <i class="fas fa-chess-pawn floating-piece piece-6"></i>
+    </div>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash-screen">
+        <div class="text-center z-10 relative mt-[-5%]">
+            <img src="ismatjon.jpg" alt="Ismatjon" class="splash-img mb-10 mx-auto w-64 h-64 md:w-80 md:h-80" onerror="this.src='https://placehold.co/400x400/121212/e5b945?text=Ismatjon'">
+            <h1 class="font-cinzel text-5xl md:text-7xl font-bold text-gold-gradient uppercase tracking-widest animate-pulse drop-shadow-[0_0_30px_rgba(229,185,69,1)]">Shaxmat Klubi</h1>
+            <p class="font-playfair text-3xl md:text-4xl text-gold-300 italic mt-6 font-bold tracking-wider drop-shadow-md">Muallif: Ismatjon Yusupov</p>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-gold-900/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-gold-700/20 rounded-full blur-[100px]"></div>
+    </div>
+
+    <div id="view-main" class="view-section flex-grow relative z-10 container mx-auto px-4 py-12 flex flex-col justify-center items-center">
+        <div class="text-center mb-16 animate-float mt-8">
+            <h1 class="font-cinzel text-6xl md:text-8xl lg:text-9xl font-black mb-4 text-gold-gradient uppercase tracking-tighter drop-shadow-2xl">Shaxmat Klubi</h1>
+            <p class="font-playfair text-2xl md:text-3xl text-gold-300 italic tracking-[0.3em]">Aql, Strategiya va San'at</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl z-20 pb-20">
+            <button onclick="switchView('view-members')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full">
+                <i class="fas fa-users text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">1. A'zolar</h3>
+                <p class="text-gray-400 font-sans text-base">Klubimiz a'zolarining to'liq ro'yxati, yoshi va sinfi bilan tanishing.</p>
+            </button>
+            <button onclick="switchView('view-past')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full">
+                <i class="fas fa-chess text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">2. O'tgan O'yinlar</h3>
+                <p class="text-gray-400 font-sans text-base">Klubimizda bo'lib o'tgan musobaqalar, o'yinlar sharxlari va rasmlar.</p>
+            </button>
+            <button onclick="switchView('view-upcoming')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full">
+                <i class="fas fa-calendar-alt text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">3. Rejadagi O'yinlar</h3>
+                <p class="text-gray-400 font-sans text-base">Kelgusi musobaqalar jadvali va unda qatnashuvchilar ro'yxati.</p>
+            </button>
+            <button onclick="switchView('view-facts')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full mt-4 lg:mt-0">
+                <i class="fas fa-lightbulb text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">4. Qiziqarli Faktlar</h3>
+                <p class="text-gray-400 font-sans text-base">Shaxmat olami haqidagi eng ajoyib 30 ta noyob fakt.</p>
+            </button>
+            <button onclick="switchView('view-about')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full mt-4 lg:mt-0">
+                <i class="fas fa-chess-knight text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">5. Shaxmat Haqida</h3>
+                <p class="text-gray-400 font-sans text-base">Shaxmat tarixi, qoidalari, strategiyasi va barcha mukammal bilimlari.</p>
+            </button>
+            <button onclick="switchView('view-coordinator')" class="group relative overflow-hidden card-4d p-10 rounded-3xl text-left w-full mt-4 lg:mt-0">
+                <i class="fas fa-user-tie text-5xl text-gold-500 mb-6 group-hover:scale-125 transition-transform duration-300"></i>
+                <h3 class="font-cinzel text-3xl font-bold text-white uppercase tracking-wider mb-3">6. Koordinator</h3>
+                <p class="text-gray-400 font-sans text-base">Klub koordinatori Ismatjon Yusupov haqida batafsil ma'lumot.</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. MEMBERS -->
+    <div id="view-members" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient inline-block pb-2 mb-10 drop-shadow-lg">Klub A'zolari</h2>
+        <div id="render-members-user" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto"></div>
+    </div>
+
+    <!-- 2. PAST GAMES -->
+    <div id="view-past" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient inline-block pb-2 mb-10 drop-shadow-lg">O'tgan O'yinlar</h2>
+        <div id="render-past-user" class="max-w-5xl mx-auto space-y-16 pl-4"></div>
+    </div>
+
+    <!-- 3. UPCOMING GAMES -->
+    <div id="view-upcoming" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient inline-block pb-2 mb-10 drop-shadow-lg">Rejadagi O'yinlar</h2>
+        <div id="render-upcoming-user" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto"></div>
+    </div>
+
+    <!-- 4. FACTS -->
+    <div id="view-facts" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient inline-block pb-2 mb-10 drop-shadow-lg">Qiziqarli Faktlar</h2>
+        <div id="render-facts-user" class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-7xl mx-auto"></div>
+    </div>
+
+    <!-- 5. ABOUT CHESS -->
+    <div id="view-about" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        <h2 class="font-cinzel text-5xl md:text-6xl font-black text-gold-gradient inline-block pb-2 mb-10 drop-shadow-lg">Shaxmat Haqida To'liq Ma'lumot</h2>
+        <div class="glass-panel p-8 md:p-14 rounded-[40px] max-w-5xl mx-auto text-lg leading-loose text-gray-200 shadow-[0_20px_60px_rgba(0,0,0,0.9)] border-gold-700">
+            <div id="render-about-user" class="space-y-8 html-content-viewer"></div>
+        </div>
+    </div>
+
+    <!-- 6. KOORDINATOR HAQIDA -->
+    <div id="view-coordinator" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8"><button onclick="switchView('view-main')" class="btn-gold-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Ortga</button></div>
+        
+        <div class="max-w-5xl mx-auto mt-10">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-5xl md:text-7xl font-black text-gold-gradient inline-block pb-2 drop-shadow-lg uppercase tracking-widest">Klub Koordinatori</h2>
+            </div>
+            
+            <div class="card-4d p-10 md:p-16 rounded-[40px] flex flex-col md:flex-row items-center gap-12 relative overflow-hidden border-2 border-gold-500 shadow-[0_0_60px_rgba(229,185,69,0.25)] bg-black/80">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-gold-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-80 h-80 bg-gold-700/10 rounded-full blur-[80px] pointer-events-none"></div>
+                
+                <div class="flex-shrink-0 relative group">
+                    <div class="absolute inset-0 bg-gold-gradient rounded-full blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500 animate-pulse-glow"></div>
+                    <img src="ismatjon.jpg" alt="Ismatjon Yusupov" class="w-72 h-72 md:w-80 md:h-80 rounded-full object-cover relative z-10 border-[6px] border-gold-400 shadow-[0_0_40px_rgba(229,185,69,0.8)] transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/400x400/121212/e5b945?text=Ismatjon'">
+                </div>
+                
+                <div class="text-center md:text-left relative z-10 flex-grow">
+                    <div class="inline-block bg-gold-900/40 border border-gold-500/50 px-6 py-2 rounded-full mb-6">
+                        <i class="fas fa-star text-gold-400 mr-2"></i>
+                        <span class="text-gold-300 font-bold uppercase tracking-wider text-sm">Pedagog - Mutaxassis</span>
+                    </div>
+                    <h3 class="font-cinzel text-5xl font-black text-white mb-4 drop-shadow-md">Ismatjon Yusupov</h3>
+                    <h4 class="text-gold-500 font-black text-2xl mb-6 tracking-widest uppercase border-b border-gold-900/50 pb-4 inline-block">Matematika fani o'qituvchisi</h4>
+                    <p class="text-gray-300 text-xl leading-relaxed mb-10 font-sans bg-black/40 p-6 rounded-2xl border-l-4 border-gold-500">
+                        Ixtisoslashtirilgan ta'lim muassasalari agentligi tizimidagi Abu Ali ibn Sino nomidagi ixtisoslashtirilgan maktabi Farg'ona filialida tarbiyachi-pedagog, ko'p yillik ish tajribasiga ega mutaxassis.
+                    </p>
+                    <a href="https://t.me/Yusupov_Ismatjon" target="_blank" class="inline-block btn-gold-4d px-10 py-5 rounded-2xl text-xl font-black text-black group hover:scale-105 transition-transform shadow-[0_0_20px_rgba(229,185,69,0.5)]">
+                        <i class="fab fa-telegram text-3xl mr-3 align-middle group-hover:animate-bounce text-blue-900"></i> To'g'ridan-to'g'ri bog'lanish
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-admin" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-8 flex justify-between items-center">
+            <button onclick="switchView('view-main')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-sign-out-alt mr-2"></i> Chiqish</button>
+        </div>
+        
+        <div class="red-glass-panel border-red-600 border-2 p-10 md:p-16 rounded-[40px] text-center bg-red-gradient relative overflow-hidden shadow-[0_20px_50px_rgba(220,38,38,0.2)]">
+            <i class="fas fa-user-shield text-8xl text-red-500 mb-8 drop-shadow-[0_0_35px_rgba(220,38,38,1)] animate-pulse"></i>
+            <h2 class="font-cinzel text-6xl font-black text-white mb-4 uppercase tracking-widest">Admin Panel</h2>
+            <p class="text-red-300 mb-16 font-bold tracking-[0.3em] uppercase text-sm bg-black/50 inline-block px-8 py-3 rounded-full border border-red-900">Boshqaruv Tizimi</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto text-left pb-10">
+                <button onclick="switchView('admin-members')" class="group relative card-red-4d p-10 rounded-3xl w-full text-left">
+                    <i class="fas fa-users-cog text-5xl text-red-500 mb-6 group-hover:text-white transition-colors"></i>
+                    <h4 class="text-white font-black font-cinzel text-2xl mb-2 uppercase">1. A'zolar (Qo'shish)</h4>
+                </button>
+                <button onclick="switchView('admin-past')" class="group relative card-red-4d p-10 rounded-3xl w-full text-left">
+                    <i class="fas fa-images text-5xl text-red-500 mb-6 group-hover:text-white transition-colors"></i>
+                    <h4 class="text-white font-black font-cinzel text-2xl mb-2 uppercase">2. O'tgan O'yinlar</h4>
+                </button>
+                <button onclick="switchView('admin-upcoming')" class="group relative card-red-4d p-10 rounded-3xl w-full text-left">
+                    <i class="fas fa-calendar-plus text-5xl text-red-500 mb-6 group-hover:text-white transition-colors"></i>
+                    <h4 class="text-white font-black font-cinzel text-2xl mb-2 uppercase">3. Rejadagi O'yinlar</h4>
+                </button>
+                <button onclick="switchView('admin-facts')" class="group relative card-red-4d p-10 rounded-3xl w-full text-left lg:col-start-1 lg:col-end-2 lg:translate-x-1/2">
+                    <i class="fas fa-lightbulb text-5xl text-red-500 mb-6 group-hover:text-white transition-colors"></i>
+                    <h4 class="text-white font-black font-cinzel text-2xl mb-2 uppercase">4. Faktlar qo'shish</h4>
+                </button>
+                <button onclick="switchView('admin-about')" class="group relative card-red-4d p-10 rounded-3xl w-full text-left lg:col-start-2 lg:col-end-3 lg:translate-x-1/2">
+                    <i class="fas fa-pen-fancy text-5xl text-red-500 mb-6 group-hover:text-white transition-colors"></i>
+                    <h4 class="text-white font-black font-cinzel text-2xl mb-2 uppercase">5. Ma'lumot tahriri</h4>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6.1 ADMIN - A'ZOLAR -->
+    <div id="admin-members" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-6"><button onclick="switchView('view-admin')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Panelga qaytish</button></div>
+        <div class="flex justify-between items-end mb-10 border-b-2 border-red-700 pb-4">
+            <h2 class="font-cinzel text-4xl font-bold text-white uppercase">A'zolarni Boshqarish</h2>
+            <button onclick="openModal('modal-member-form')" class="btn-red-4d px-6 py-3 rounded-xl">+ Yangi Qo'shish</button>
+        </div>
+        <div id="render-members-admin" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+
+    <!-- 6.2 ADMIN - O'TGAN O'YINLAR -->
+    <div id="admin-past" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-6"><button onclick="switchView('view-admin')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Panelga qaytish</button></div>
+        <div class="flex justify-between items-end mb-10 border-b-2 border-red-700 pb-4">
+            <h2 class="font-cinzel text-4xl font-bold text-white uppercase">O'tgan o'yinlar postlari</h2>
+            <button onclick="openModal('modal-past-form')" class="btn-red-4d px-6 py-3 rounded-xl">+ Post Yozish</button>
+        </div>
+        <div id="render-past-admin" class="space-y-6"></div>
+    </div>
+
+    <!-- 6.3 ADMIN - REJADAGI O'YINLAR -->
+    <div id="admin-upcoming" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-6"><button onclick="switchView('view-admin')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Panelga qaytish</button></div>
+        <div class="flex justify-between items-end mb-10 border-b-2 border-red-700 pb-4">
+            <h2 class="font-cinzel text-4xl font-bold text-white uppercase">Rejadagi O'yinlar</h2>
+            <button onclick="openModal('modal-upcoming-form')" class="btn-red-4d px-6 py-3 rounded-xl">+ Reja Qo'shish</button>
+        </div>
+        <div id="render-upcoming-admin" class="space-y-6"></div>
+    </div>
+
+    <!-- 6.4 ADMIN - FAKTLAR -->
+    <div id="admin-facts" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-6"><button onclick="switchView('view-admin')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Panelga qaytish</button></div>
+        <div class="flex justify-between items-end mb-10 border-b-2 border-red-700 pb-4">
+            <h2 class="font-cinzel text-4xl font-bold text-white uppercase">Faktlar Qo'shish</h2>
+            <button onclick="openModal('modal-fact-form')" class="btn-red-4d px-6 py-3 rounded-xl">+ Yangi Fakt</button>
+        </div>
+        <div id="render-facts-admin" class="grid md:grid-cols-2 gap-6"></div>
+    </div>
+
+    <!-- 6.5 ADMIN - SHAXMAT HAQIDA -->
+    <div id="admin-about" class="view-section d-none relative z-10 container mx-auto px-4 py-8">
+        <div class="sticky top-4 z-50 mb-6"><button onclick="switchView('view-admin')" class="btn-red-4d px-6 py-3 rounded-xl font-cinzel text-sm"><i class="fas fa-arrow-left mr-2"></i> Panelga qaytish</button></div>
+        <h2 class="font-cinzel text-4xl font-bold text-white uppercase border-b-2 border-red-700 pb-4 mb-8">Shaxmat haqida ma'lumot tahriri</h2>
+        
+        <form onsubmit="saveAboutText(event)" class="red-glass-panel p-8 rounded-3xl card-red-4d">
+            <p class="text-red-300 text-base mb-6 font-bold">Saytdagi 5-bo'lim uchun matn (HTML teglari orqali yoziladi).</p>
+            <textarea id="adminAboutTextarea" rows="25" class="w-full bg-black/90 border-2 border-red-800 text-white rounded-xl p-6 focus:outline-none focus:border-red-500 text-lg leading-relaxed"></textarea>
+            <button type="submit" class="mt-6 w-full btn-red-4d py-4 text-xl rounded-xl">Saqlash (O'zgartirishlarni kiritish)</button>
+        </form>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div id="modal-login" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center transition-all">
+        <div class="card-4d p-10 rounded-[40px] max-w-md w-full relative m-4 border-2 border-gold-500">
+            <button type="button" onclick="closeModal('modal-login')" class="absolute top-6 right-6 text-gray-400 hover:text-white text-3xl"><i class="fas fa-times"></i></button>
+            <div class="text-center mb-10 mt-4">
+                <i class="fas fa-crown text-6xl text-gold-500 mb-6 filter drop-shadow-[0_0_15px_rgba(229,185,69,0.8)]"></i>
+                <h3 class="font-cinzel text-4xl font-black text-white tracking-widest">Admin Panel</h3>
+            </div>
+            <form onsubmit="verifyAdmin(event)">
+                <div class="mb-6"><input type="email" id="adminEmail" required class="w-full bg-black border-2 border-gold-900 text-white rounded-2xl px-6 py-5 focus:border-gold-500 text-lg" placeholder="Email..."></div>
+                <div class="mb-10"><input type="password" id="adminPass" required class="w-full bg-black border-2 border-gold-900 text-white rounded-2xl px-6 py-5 focus:border-gold-500 text-lg" placeholder="Parol"></div>
+                <button type="submit" class="w-full btn-gold-4d text-black font-cinzel font-black text-2xl py-5 rounded-2xl">Kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ERROR MODAL -->
+    <div id="modal-error" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur-xl flex items-center justify-center">
+        <div class="card-red-4d p-10 md:p-12 rounded-[40px] border-2 border-red-600 max-w-md w-full text-center m-4">
+            <i class="fas fa-times-circle text-7xl md:text-8xl text-red-500 animate-pulse mb-8 drop-shadow-[0_0_20px_rgba(220,38,38,1)]"></i>
+            <h3 id="error-title" class="font-cinzel text-3xl md:text-5xl font-black text-white mb-6 uppercase">Xatolik!</h3>
+            <p id="error-msg-text" class="text-red-100 font-bold text-lg md:text-xl mb-12 bg-red-900/60 py-4 px-6 rounded-2xl border-2 border-red-500">Siz admin emassiz</p>
+            <button type="button" onclick="closeModal('modal-error')" class="w-full btn-red-4d text-white font-black text-2xl py-5 rounded-2xl">Yopish</button>
+        </div>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div id="modal-confirm" class="d-none fixed inset-0 z-[105] bg-black/90 backdrop-blur flex items-center justify-center">
+        <div class="card-red-4d p-10 rounded-3xl max-w-sm w-full text-center m-4">
+            <h4 class="text-white text-2xl font-bold mb-8">Rostdan ham o'chirasizmi?</h4>
+            <div class="flex gap-4 justify-center">
+                <button onclick="closeModal('modal-confirm')" class="flex-1 py-3 bg-gray-700 text-white rounded-xl font-bold">Bekor qilish</button>
+                <button id="confirm-yes-btn" class="flex-1 btn-red-4d py-3 rounded-xl">O'chirish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MEMBER FORM MODAL -->
+    <div id="modal-member-form" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur flex items-center justify-center overflow-y-auto py-10">
+        <div class="card-red-4d p-10 rounded-3xl w-full max-w-lg m-4 relative">
+            <button onclick="closeModal('modal-member-form')" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <h3 class="font-cinzel text-3xl font-bold text-white mb-8 border-b border-red-800 pb-4">Yangi A'zo</h3>
+            <form onsubmit="saveMember(event)" class="space-y-6">
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Rasm yuklash</label>
+                    <input type="file" accept="image/*" id="mem-photo" class="w-full bg-black/80 border-2 border-red-800 text-white p-3 rounded-xl cursor-pointer">
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Ism Familiya *</label>
+                    <input type="text" id="mem-name" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg">
+                </div>
+                <div class="flex gap-4">
+                    <div class="flex-1">
+                        <label class="block text-red-200 font-bold mb-2">Yoshi *</label>
+                        <input type="number" id="mem-age" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg">
+                    </div>
+                    <div class="flex-1">
+                        <label class="block text-red-200 font-bold mb-2">Sinfi/Toifa *</label>
+                        <input type="text" id="mem-grade" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg" placeholder="Masalan: KMS">
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-red-4d py-4 text-xl rounded-xl mt-6">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PAST GAMES FORM MODAL -->
+    <div id="modal-past-form" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur flex items-center justify-center overflow-y-auto py-10">
+        <div class="card-red-4d p-10 rounded-3xl w-full max-w-lg m-4 relative">
+            <button onclick="closeModal('modal-past-form')" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <h3 class="font-cinzel text-3xl font-bold text-white mb-8 border-b border-red-800 pb-4">O'yin Postini Yozish</h3>
+            <form onsubmit="savePastGame(event)" class="space-y-6">
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Sana *</label>
+                    <input type="date" id="past-date" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg">
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Sharx / Xabar matni *</label>
+                    <textarea id="past-comment" required rows="4" class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg"></textarea>
+                </div>
+                <div class="space-y-3 bg-red-900/20 p-4 rounded-xl border border-red-900/50">
+                    <label class="block text-red-200 font-bold mb-2 text-sm">Rasmlar (1-chisi majburiy)</label>
+                    <input type="file" accept="image/*" id="past-img-1" required class="w-full text-white text-sm">
+                    <input type="file" accept="image/*" id="past-img-2" class="w-full text-white text-sm">
+                    <input type="file" accept="image/*" id="past-img-3" class="w-full text-white text-sm">
+                    <input type="file" accept="image/*" id="past-img-4" class="w-full text-white text-sm">
+                    <input type="file" accept="image/*" id="past-img-5" class="w-full text-white text-sm">
+                </div>
+                <button type="submit" class="w-full btn-red-4d py-4 text-xl rounded-xl mt-6">Post joylash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- UPCOMING GAMES FORM MODAL -->
+    <div id="modal-upcoming-form" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur flex items-center justify-center overflow-y-auto py-10">
+        <div class="card-red-4d p-10 rounded-3xl w-full max-w-lg m-4 relative">
+            <button onclick="closeModal('modal-upcoming-form')" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <h3 class="font-cinzel text-3xl font-bold text-white mb-8 border-b border-red-800 pb-4">Rejadagi O'yin</h3>
+            <form onsubmit="saveUpcomingGame(event)" class="space-y-6">
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Musobaqa nomi *</label>
+                    <input type="text" id="up-title" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg">
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Sana va Vaqt *</label>
+                    <input type="text" id="up-date" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg" placeholder="30 Avgust, 10:00">
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Qatnashuvchilar *</label>
+                    <textarea id="up-participants" required rows="3" class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg"></textarea>
+                </div>
+                <button type="submit" class="w-full btn-red-4d py-4 text-xl rounded-xl mt-6">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FACT FORM MODAL -->
+    <div id="modal-fact-form" class="d-none fixed inset-0 z-[100] bg-black/95 backdrop-blur flex items-center justify-center overflow-y-auto py-10">
+        <div class="card-red-4d p-10 rounded-3xl w-full max-w-lg m-4 relative">
+            <button onclick="closeModal('modal-fact-form')" class="absolute top-6 right-6 text-white text-3xl">&times;</button>
+            <h3 class="font-cinzel text-3xl font-bold text-white mb-8 border-b border-red-800 pb-4">Yangi Fakt</h3>
+            <form onsubmit="saveFact(event)" class="space-y-6">
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Fakt sarlavhasi *</label>
+                    <input type="text" id="fact-title" required class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg">
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Fakt matni *</label>
+                    <textarea id="fact-text" required rows="4" class="w-full bg-black border-2 border-red-800 text-white p-4 rounded-xl text-lg"></textarea>
+                </div>
+                <div>
+                    <label class="block text-red-200 font-bold mb-2">Rasm yuklash (ixtiyoriy)</label>
+                    <input type="file" accept="image/*" id="fact-img" class="w-full bg-black/80 border-2 border-red-800 text-white p-3 rounded-xl cursor-pointer">
+                </div>
+                <button type="submit" class="w-full btn-red-4d py-4 text-xl rounded-xl mt-6">Qo'shish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- IMAGE VIEWER MODAL -->
+    <div id="modal-image-viewer" class="d-none fixed inset-0 z-[200] bg-black/95 backdrop-blur-xl flex items-center justify-center p-4 cursor-pointer" onclick="closeModal('modal-image-viewer')">
+        <button type="button" class="absolute top-8 right-8 text-white hover:text-gold-500 text-5xl transition-colors"><i class="fas fa-times"></i></button>
+        <img id="viewer-img" src="" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-[0_0_80px_rgba(229,185,69,0.5)] cursor-default border-2 border-gold-700" onclick="event.stopPropagation()">
+    </div>
+
+    <footer class="mt-auto relative z-10 w-full border-t border-gold-900/40 bg-black/80 backdrop-blur-xl pt-16 pb-20 mt-16">
+        <div class="container mx-auto px-4 text-center flex flex-col items-center">
+            
+            <div class="mb-16 w-full max-w-lg mx-auto">
+                <a href="https://t.me/Yusupov_Ismatjon" target="_blank" class="flex flex-col items-center justify-center p-8 rounded-3xl card-4d hover:-translate-y-3 transition-all group cursor-pointer border-2 border-gold-700">
+                    <span class="text-gray-300 text-sm font-cinzel mb-4 uppercase tracking-[0.2em] group-hover:text-gold-300 transition-colors">Klub Koordinatori va Sayt Muallifi</span>
+                    <span class="text-white font-black text-3xl flex items-center gap-4">
+                        <div class="bg-[#2AABEE]/20 p-4 rounded-full border border-[#2AABEE]/50 group-hover:scale-110 transition-transform">
+                            <i class="fab fa-telegram text-[#2AABEE] text-4xl shadow-blue-500/50 drop-shadow-lg"></i>
+                        </div>
+                        Yusupov Ismatjon
+                    </span>
+                </a>
+            </div>
+
+            <div class="w-full h-px bg-gradient-to-r from-transparent via-gold-500 to-transparent mb-16 max-w-4xl mx-auto shadow-[0_0_10px_rgba(229,185,69,1)]"></div>
+
+            <div class="inline-block crown-btn group mb-8 relative cursor-pointer" onclick="openAdminLogin()" title="Maxfiy Admin Panel">
+                <div class="absolute inset-0 bg-gold-500/30 blur-3xl rounded-full group-hover:bg-gold-500/60 transition-all"></div>
+                <i class="fas fa-crown text-[100px] text-gold-500 filter drop-shadow-[0_0_20px_rgba(229,185,69,0.8)] group-hover:drop-shadow-[0_0_50px_rgba(229,185,69,1)] relative z-10"></i>
+            </div>
+            
+            <p class="text-gray-400 text-sm font-cinzel tracking-[0.3em] uppercase mt-4 font-bold">&copy; 2026 Shaxmat Klubi.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Foydalanuvchi taqdim etgan baza
+        const userFirebaseConfig = {
+            apiKey: "AIzaSyBu8VkzF50PL54oCQqZAkfhQhUUr0nV3uk",
+            authDomain: "millioner-matematika.firebaseapp.com",
+            databaseURL: "https://millioner-matematika-default-rtdb.firebaseio.com",
+            projectId: "millioner-matematika",
+            storageBucket: "millioner-matematika.firebasestorage.app",
+            messagingSenderId: "1019856067808",
+            appId: "1:1019856067808:web:21249e30f7397290c20485",
+            measurementId: "G-K8G89FSQET"
+        };
+        
+        // Atrof-muhitga moslashuv (AI platforma bazasi yoki shaxsiy baza)
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : userFirebaseConfig;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : "oltin-toj-klubi";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        let currentUser = null;
+
+        function getColRef(colName) { return collection(db, 'artifacts', appId, 'public', 'data', colName); }
+
+        // Qiziqarli 30 ta fakt:
+        const factsArray = [
+            { id: 'f1', title: 'Shannon Raqami', text: 'Shaxmatda dastlabki 40 ta yurishni amalga oshirish kombinatsiyalari soni (10^120) koinotdagi jami atomlar sonidan ham ko\'proqdir.', img: '' },
+            { id: 'f2', title: 'Eng Uzun O\'yin', text: 'Tarixdagi eng uzoq davom etgan rasmiy o\'yin 1989-yilda Nikolic va Arsovic o\'rtasida 20 soatu 15 daqiqa davom etgan (269 yurish).', img: '' },
+            { id: 'f3', title: 'So\'zning ma\'nosi', text: '"Shaxmat" forscha so\'z bo\'lib, "Shoh mot" - "Shoh o\'ldi" yoki "Shoh ilojsiz qoldi" degan ma\'noni beradi.', img: '' },
+            { id: 'f4', title: 'Ilk Kompyuter Dasturi', text: 'Shaxmat o\'ynaydigan ilk dastur 1951-yilda mashhur olim Alan Tyuring tomonidan yaratilgan (lekin kompyuter yo\'qligi uchun uni qog\'ozda bajargan).', img: '' },
+            { id: 'f5', title: 'Taxtaning aslligi', text: 'Dastlab shaxmat taxtasi qora va oq emas, balki qizil va qora kataklardan iborat bo\'lgan.', img: '' },
+            { id: 'f6', title: 'Farzinning qudrati', text: 'Farzin (Qirolicha) dastlab faqat bitta katakka diagonaldan yura olgan xolos. Uning zamonaviy qudratli yurishi XV asrda Ispaniyada joriy qilingan.', img: '' },
+            { id: 'f7', title: 'Eng qisqa mat', text: 'Shaxmatda mot qilishning eng qisqa yo\'li bor-yo\'g\'i 2 ta yurishdan iborat. Bu "Ahmoqlar moti" deb ataladi.', img: '' },
+            { id: 'f8', title: 'Shaxmat va Ko\'rlik', text: 'Shaxmat - ko\'zi ojizlar ham bemalol maxsus taxtada his qilib o\'ynay oladigan yagona sport turlaridan biridir.', img: '' },
+            { id: 'f9', title: 'Kosmosdagi shaxmat', text: 'Kosmos bilan Yer o\'rtasidagi birinchi shaxmat partiyasi 1970-yil 9-iyunda sovet kosmonavtlari tomonidan o\'ynalgan.', img: '' },
+            { id: 'f10', title: 'Birinchi Jahon Chempioni', text: 'Birinchi rasmiy jahon chempioni Vilgelm Steynits bo\'lib, u bu unvonni 1886-yilda qo\'lga kiritgan.', img: '' },
+            { id: 'f11', title: 'Piyodalarning ikki qadam yurishi', text: 'Piyodalarning boshlang\'ich pozitsiyadan 2 qadam oldinga yurishi qoidasi o\'yinni tezlashtirish maqsadida 1280-yilda Ispaniyada o\'ylab topilgan.', img: '' },
+            { id: 'f12', title: 'En Passant (O\'tishda urish)', text: 'Bu qoida piyoda ikki qadam yurish huquqiga ega bo\'lgandan keyingina (XV asr) mantiqan paydo bo\'lgan.', img: '' },
+            { id: 'f13', title: 'Soatlar yaratilishi', text: 'Mexanik shaxmat soatlari ilk bor 1883-yilda Londonda o\'tkazilgan turnirda ixtiro qilingan va qo\'llanilgan.', img: '' },
+            { id: 'f14', title: 'Ko\'r-ko\'rona o\'yin', text: 'Grossmeyster Timur Gareev 2016-yilda bir vaqtning o\'zida 48 ta raqibga qarshi ko\'zini boylagan holda (taxtaga qaramay) shaxmat o\'ynab rekord o\'rnatgan.', img: '' },
+            { id: 'f15', title: 'FIDE Tashkil etilishi', text: 'Xalqaro shaxmat federatsiyasi (FIDE) 1924-yil 20-iyulda Parijda tashkil topgan.', img: '' },
+            { id: 'f16', title: 'Deep Blue', text: '1997-yilda IBM ning "Deep Blue" kompyuteri amaldagi jahon chempioni Garri Kasparovni mag\'lub etgan ilk mashinaga aylandi.', img: '' },
+            { id: 'f17', title: 'Shaxmatning miyaga foydasi', text: 'Tibbiy tadqiqotlarga ko\'ra, muntazam shaxmat o\'ynash miya yarim sharlarining ikkalasini ham faollashtiradi va Alsgeymer kasalligining oldini oladi.', img: '' },
+            { id: 'f18', title: 'O\'zbekiston Jahon Chempioni', text: 'O\'zbekistonlik Rustam Qosimjonov 2004-yilda shaxmat bo\'yicha FIDE yo\'nalishida Jahon chempioni degan sharafli nomga sazovor bo\'lgan.', img: '' },
+            { id: 'f19', title: 'Yosh Grossmeyster', text: 'Tarixdagi eng yosh grossmeyster Abhimanyu Mishra bo\'lib, u bu unvonni 12 yoshu 4 oyligida (2021) qo\'lga kiritgan.', img: '' },
+            { id: 'f20', title: 'Taxta buklanishi', text: 'Shaxmat taxtasining o\'rtasidan buklanadigan shakli 1125-yilda cherkovda shaxmat o\'ynashi taqiqlangan ruhoniy tomonidan uni kitobga o\'xshatib yashirish uchun kashf qilingan.', img: '' },
+            { id: 'f21', title: 'AlphaZero mo\'jizasi', text: 'Google ning AlphaZero sun\'iy intellekti shaxmat qoidalarini unga berilgach, o\'ziga-o\'zi qarshi o\'ynab atigi 4 soat ichida dunyodagi eng kuchli shaxmat dasturi darajasiga chiqqan.', img: '' },
+            { id: 'f22', title: 'Eng uzoq chempionlik', text: 'Emanuel Lasker shaxmat toji egasi (Jahon chempioni) unvonini ketma-ket 27 yil davomida (1894–1921) o\'z qo\'lida ushlab turgan.', img: '' },
+            { id: 'f23', title: 'Eng yosh Jahon chempioni', text: 'Rus grossmeysteri Garri Kasparov 1985-yilda 22 yoshida jahon chempioni bo\'lib tarixdagi eng yosh chempionga aylangan.', img: '' },
+            { id: 'f24', title: 'Magnus Karlsen reytingi', text: 'Norvegiyalik Magnus Karlsen tarixdagi mutlaq rekord darajadagi 2882 Elo reytingiga erishgan (2014-yil).', img: '' },
+            { id: 'f25', title: 'J\'adoube (To\'g\'rilayapman)', text: 'Rasmiy o\'yinlarda o\'z yurishingiz kelganida donani ushlasangiz, u bilan yurishingiz shart ("Ushladingmi-yur"). Agar shunchaki to\'g\'rilab qo\'ymoqchi bo\'lsangiz avval "J\'adoube" deyishingiz kerak.', img: '' },
+            { id: 'f26', title: 'Rux (Tura) ma\'nosi', text: 'Chet tillarida Rook, Tura deb ataluvchi bu dona aslida forscha "Rux" (Jang aravasi) so\'zidan kelib chiqqan bo\'lib, Yevropaga o\'tgach qal\'a (tura) ko\'rinishini olgan.', img: '' },
+            { id: 'f27', title: 'Bitta o\'yindagi eng ko\'p Farzinlar', text: 'Nazariy jihatdan bitta shaxmat taxtasida birdaniga 9 ta bir xil rangli Farzin bo\'lishi mumkin (barcha piyodalar oxirigacha yetsa).', img: '' },
+            { id: 'f28', title: 'Shaxmat Olimpiadasi 2022', text: 'Hindistonning Chennay shahrida bo\'lib o\'tgan 44-Butunjahon Shaxmat Olimpiadasida Nodirbek Abdusattorov boshchiligidagi O\'zbekiston yoshlar terma jamoasi Tarixda ilk bor Chempion bo\'ldi.', img: '' },
+            { id: 'f29', title: 'Birinchi Shaxmat kitobi', text: 'Tarixdagi eng qadimgi shaxmat haqidagi to\'liq saqlanib qolgan qo\'llanma 1497-yilda ispaniyalik Luis Ramires de Lusenaning kitobidir.', img: '' },
+            { id: 'f30', title: 'Bobur va Shaxmat', text: 'Buyuk sarkarda Zahiriddin Muhammad Bobur shaxmatning ashaddiy ishqibozi bo\'lgan va uning murakkablashgan varianti – "Shatranji komil"ni ham yaxshi o\'ynagan.', img: '' }
+        ];
+
+        const massiveAboutText = `
+            <div class="space-y-10">
+                <div class="text-center mb-12 border-b-2 border-gold-900 pb-8">
+                    <i class="fas fa-chess-king text-7xl text-gold-500 mb-6 drop-shadow-[0_0_15px_rgba(229,185,69,1)]"></i>
+                    <h1 class="font-cinzel text-5xl md:text-6xl text-gold-gradient font-black uppercase tracking-widest drop-shadow-lg">Shaxmat</h1>
+                    <p class="font-playfair text-2xl text-gold-300 italic mt-4">Aql, Strategiya va San'at Mujassamligi</p>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-book-open"></i> 1. Kirish</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                        Shaxmat (forscha: "shoh mot" – "shoh o'ldi" yoki "shoh yengildi") — bu ikki kishi tomonidan 64 ta oq va qora katakli maxsus doskada o'ynaladigan mantiqiy, intellektual o'yindir. U insoniyat tarixidagi eng qadimiy va eng keng tarqalgan stol o'yinlaridan biri hisoblanadi. Shaxmat o'zida ham ilm-fan, ham san'at, ham qat'iy sport qoidalarini mujassam etgan. Hozirgi kunda butun dunyo bo'ylab millionlab odamlar bu aql gimnastikasi bilan muntazam shug'ullanadilar.
+                    </p>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-hourglass-half"></i> 2. Kelib chiqish tarixi</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                        Shaxmatning vatani qadimgi Hindiston hisoblanadi. U yerda eramizning V-VI asrlarida <b>"Chaturanga"</b> degan nom bilan paydo bo'lgan. "Chaturanga" so'zi hind armiyasining to'rt turini anglatgan: piyoda askarlar, otliqlar, fillar va jang aravalari (ruxlar).
+                        <br><br>
+                        Keyinchalik bu o'yin Eronga o'tib <b>"Shatranj"</b> nomini oldi. Arab xalifaligi davrida esa shatranj butun Yaqin Sharq va Shimoliy Afrikaga tarqaldi. Ispaniya va Italiya orqali Yevropaga kirib kelgan shaxmat XV asr oxirlariga kelib o'zining bugungi kundagi zamonaviy ko'rinishi va qoidalariga ega bo'ldi. Asosan Ispaniya va Fransiyada kiritilgan islohotlar orqali Farzin va Filning harakat imkoniyatlari keskin oshirildi, bu esa o'yinni yanada dinamik va qiziqarli qildi.
+                    </p>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-chess-board"></i> 3. Doska va Donalar harakati</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        O'yin 8x8 o'lchamdagi 64 katakli doskada o'ynaladi. Doskaning o'ng burchagidagi pastki katak doim oq rangda bo'lishi kerak. Har bir o'yinchida boshlanishda 16 tadan dona bo'ladi: 1 ta Shoh, 1 ta Farzin, 2 ta Rux, 2 ta Fil, 2 ta Ot va 8 ta Piyoda.
+                    </p>
+                    <ul class="list-none space-y-4 text-gray-300">
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-king text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Shoh (King):</b> Eng muhim dona. U istalgan yonga (to'g'riga va diagonaliga) faqat bitta katakka yura oladi. Shohni "yeb" bo'lmaydi, uni faqat mot qilish mumkin.</div></li>
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-queen text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Farzin (Queen):</b> Eng kuchli dona. U ham to'g'riga, ham diagonal bo'ylab istalgancha katakka masofa cheklanmagan holda yura oladi.</div></li>
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-rook text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Rux yoki Tura (Rook):</b> Faqat to'g'riga (vertikal va gorizontal) istalgancha masofaga yura oladi.</div></li>
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-bishop text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Fil (Bishop):</b> Faqat o'z rangidagi diagonal bo'ylab istalgancha yura oladi. Bitta oq katakda yuruvchi, bitta qora katakda yuruvchi fil bo'ladi.</div></li>
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-knight text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Ot (Knight):</b> Maxsus "G" harfi shaklida yuradi (2 ta to'g'riga va 1 ta yonga). Boshqa donalar ustidan sakrab o'ta oladigan yagona donadir.</div></li>
+                        <li class="flex items-start gap-4"><div class="bg-gold-900/40 p-3 rounded-lg"><i class="fas fa-chess-pawn text-2xl text-gold-500 w-6 text-center"></i></div> <div><b class="text-white text-xl">Piyoda (Pawn):</b> Faqat oldinga 1 katak yuradi (boshlang'ich joyidan 2 katak yurishi ham mumkin). Lekin raqib donasini faqat oldinga qiya (diagonal) yo'nalishda uradi. Oxirgi qatorga yetsa istalgan donaga (asosan Farzinga) aylanadi.</div></li>
+                    </ul>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-layer-group"></i> 4. O'yin Bosqichlari</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed">Shaxmat partiyasi asosan 3 ta mantiqiy qismga bo'linadi:</p>
+                    <ol class="list-decimal pl-6 mt-4 space-y-3 text-gray-300 text-lg">
+                        <li><b class="text-white">Debyut (Boshlanish):</b> O'yinning dastlabki 10-15 yurishi. Maqsad: markazni egallash, yengil donalarni (ot va fil) tezroq jangga kiritish va Shohni rokirovka orqali xavfsiz joyga yashirish.</li>
+                        <li><b class="text-white">Mittelshpil (O'rta o'yin):</b> Asosiy kurash kechadigan qism. Kombinatsiyalar, hujum va mudofaa, taktik zarbalar aynan shu bosqichda ko'p kuzatiladi.</li>
+                        <li><b class="text-white">Endshpil (Oxirgi qism):</b> Doskada donalar kam qolgan holat. Bu yerda har bir piyodaning qadri oshadi, maqsadi uni oxiriga yetkazib Farzinga aylantirish bo'ladi. Shoh esa himoyadan chiqib faol hujumchiga aylanadi.</li>
+                    </ol>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-brain"></i> 5. Inson Miyasiga Ta'siri</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                        Tibbiyot va psixologiya mutaxassislari shaxmat o'ynashning inson intellektiga ulkan ijobiy ta'sirini tasdiqlaganlar. Muntazam shaxmat o'ynash:
+                    </p>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-300 text-lg">
+                        <li>Mantiqiy va analitik fikrlashni kuchaytiradi.</li>
+                        <li>Xotirani favqulodda charxlaydi (ayniqsa vizual xotira).</li>
+                        <li>Diqqatni jamlash (konsentratsiya) qobiliyatini oshiradi.</li>
+                        <li>Qaror qabul qilish tezligi va mas'uliyatni his qilishni o'rgatadi.</li>
+                        <li>Bolalarda ijodkorlik (kreativlik) ni o'stiradi, chunki o'ng va chap miya yarim sharlari bir vaqtda ishlaydi.</li>
+                        <li>Keksalarda Alsgeymer va dementsiya kasalliklarining oldini oladi.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-black/50 p-8 rounded-3xl border border-gold-900 shadow-inner">
+                    <h3 class="font-cinzel text-3xl text-gold-500 font-bold mb-4 flex items-center gap-3"><i class="fas fa-globe"></i> 6. Jahon va O'zbekiston Shaxmati</h3>
+                    <p class="text-gray-300 text-lg leading-relaxed mb-4">
+                        Jahon shaxmat tarixida Vilgelm Steynits, Xose Raul Kapablanka, Aleksandr Alyoxin, Bobbi Fisher, Anatoliy Karpov, Garri Kasparov va Magnus Karlsen kabi buyuk daho chempionlar o'tgan.
+                        <br><br>
+                        O'zbekiston ham qadimdan kuchli intellektual salohiyatga ega yurt hisoblanadi. 2004-yilda <b>Rustam Qosimjonov</b> Jahon chempioni tojini kiygan bo'lsa, so'nggi yillarda o'zbek yoshlari butun dunyoni lol qoldirmoqda. 2021-yilda <b>Nodirbek Abdusattorov</b> Rapid bo'yicha eng yosh jahon chempioniga aylandi. 2022-yilda esa Hindistondagi Olimpiadada O'zbekiston yigitlar terma jamoasi shaxmat vatanida <b>Jahon Chempioni (Oltin medal)</b> nomini qo'lga kiritib, butun mamlakatga ulkan g'urur bag'ishladi.
+                    </p>
+                </div>
+                
+                <div class="text-center pt-8">
+                    <p class="font-cinzel text-2xl text-gold-500 font-bold italic tracking-widest">"Shaxmat hamma narsadan ham ko'ra — San'atdir."</p>
+                </div>
+            </div>`;
+
+        let state = {
+            members: [
+                { id: 'm1', name: 'Abdullayev Sardor', age: 23, grade: 'FIDE Ustasi', photo: '' },
+                { id: 'm2', name: 'Karimova Malika', age: 19, grade: 'KMS', photo: '' }
+            ],
+            pastGames: [
+                { id: 'p1', date: '2026-08-15', comment: 'Klubimiz ichki chempionati qizg\'in bahslarga boy bo\'ldi. Finalda Sardor va Malika to\'qnashdi. O\'yin ajoyib taktik zarbalarga boy bo\'ldi.', photos: ['https://placehold.co/800x600/2a0808/e5b945?text=Shaxmat+Turniri'] }
+            ],
+            upcomingGames: [], 
+            facts: [...factsArray],
+            about: massiveAboutText
+        };
+
+        let loaded = { mem:false, past:false, up:false, fact:false, abt:false };
+        
+        async function initAuth() {
+            try {
+                if (typeof __initial_auth_token !== 'undefined') {
+                    const userCred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = userCred.user;
+                } else {
+                    const userCred = await signInAnonymously(auth);
+                    currentUser = userCred.user;
+                }
+                console.log("Firebase Auth muvaffaqiyatli ulandi.");
+                startListeners();
+            } catch (err) {
+                console.warn("Firebase Auth ulanmadi. Lokal rejim yoniq.", err);
+                renderAll();
+            }
+        }
+
+        function startListeners() {
+            if (!currentUser) return;
+            try {
+                onSnapshot(getColRef('members'), snap => { if(!snap.empty || loaded.mem){ state.members=[]; snap.forEach(d=>state.members.push({id:d.id,...d.data()})); loaded.mem=true; renderAll(); }}, e => console.warn(e));
+                onSnapshot(getColRef('pastGames'), snap => { if(!snap.empty || loaded.past){ state.pastGames=[]; snap.forEach(d=>state.pastGames.push({id:d.id,...d.data()})); loaded.past=true; renderAll(); }}, e => console.warn(e));
+                onSnapshot(getColRef('upcomingGames'), snap => { if(!snap.empty || loaded.up){ state.upcomingGames=[]; snap.forEach(d=>state.upcomingGames.push({id:d.id,...d.data()})); loaded.up=true; renderAll(); }}, e => console.warn(e));
+                onSnapshot(getColRef('facts'), snap => { if(!snap.empty || loaded.fact){ state.facts=[]; snap.forEach(d=>state.facts.push({id:d.id,...d.data()})); loaded.fact=true; renderAll(); }}, e => console.warn(e));
+                onSnapshot(getColRef('aboutInfo'), snap => { snap.forEach(d=>{ state.about = d.data().text; loaded.abt=true; renderAll(); }); }, e => console.warn(e));
+            } catch(e) { console.warn("Firestore tinglovchilari faollashmadi.", e); renderAll(); }
+        }
+        
+        initAuth();
+
+        function renderAll() {
+            renderMembers(); renderPastGames(); renderUpcomingGames(); renderFacts(); renderAbout();
+        }
+
+        const views = ['view-main', 'view-members', 'view-past', 'view-upcoming', 'view-facts', 'view-about', 'view-coordinator', 'view-admin', 'admin-members', 'admin-past', 'admin-upcoming', 'admin-facts', 'admin-about'];
+        window.switchView = function(targetId) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            views.forEach(id => {
+                const el = document.getElementById(id);
+                if(el) { el.classList.add('d-none'); el.classList.remove('animate-zoom-in'); }
+            });
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) { targetEl.classList.remove('d-none'); targetEl.offsetWidth; targetEl.classList.add('animate-zoom-in'); }
+        }
+
+        function renderMembers() {
+            const uCon = document.getElementById('render-members-user'), aCon = document.getElementById('render-members-admin');
+            let uh='', ah='';
+            state.members.forEach(m => {
+                const img = m.photo ? `<img src="${m.photo}" class="w-32 h-32 rounded-full object-cover border-4 border-gold-500 mx-auto mb-6 shadow-[0_0_20px_rgba(229,185,69,0.5)]">` 
+                                    : `<div class="w-32 h-32 mx-auto bg-dark-bg border-4 border-gold-500 rounded-full flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(229,185,69,0.5)]"><i class="fas fa-user text-6xl text-gold-500"></i></div>`;
+                uh += `
+                    <div class="card-4d p-8 rounded-3xl text-center flex flex-col justify-between">
+                        ${img}
+                        <div>
+                            <h3 class="font-cinzel text-2xl font-black text-white mb-2">${m.name}</h3>
+                            <p class="text-gold-500 font-bold text-lg mb-6">${m.grade}</p>
+                        </div>
+                        <div class="bg-dark-bg/80 border border-gold-900 rounded-xl py-3 text-gray-300 font-bold text-lg shadow-inner">Yoshi: <span class="text-white">${m.age}</span></div>
+                    </div>`;
+                ah += `
+                    <div class="card-red-4d p-6 rounded-2xl flex items-center gap-5">
+                        ${img.replace('w-32 h-32', 'w-20 h-20').replace('mb-6', 'mb-0')}
+                        <div class="flex-grow text-left">
+                            <h4 class="text-white font-black text-xl mb-1">${m.name}</h4>
+                            <p class="text-red-300 text-sm font-bold uppercase">${m.grade} | Yoshi: ${m.age}</p>
+                        </div>
+                        <button onclick="reqDelete('member', '${m.id}')" class="btn-red-4d px-4 py-4 rounded-xl text-xl"><i class="fas fa-trash-alt"></i></button>
+                    </div>`;
+            });
+            uCon.innerHTML = uh; aCon.innerHTML = ah;
+        }
+
+        function renderPastGames() {
+            const uCon = document.getElementById('render-past-user'), aCon = document.getElementById('render-past-admin');
+            let uh='', ah='', games = [...state.pastGames].sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+            games.forEach(p => {
+                let phtml = '';
+                if(p.photos && p.photos.length > 0) {
+                    phtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">`;
+                    p.photos.forEach((url, i) => {
+                        if(url) {
+                            let cls = (p.photos.length%2!==0 && i===0) ? 'md:col-span-2 h-80' : 'h-64';
+                            phtml += `<img src="${url}" onclick="openImageViewer(this.src)" class="rounded-2xl w-full object-cover border-2 border-gold-900 cursor-zoom-in hover:border-gold-500 hover:scale-[1.03] transition-transform shadow-xl ${cls}">`;
+                        }
+                    });
+                    phtml += `</div>`;
+                }
+                uh += `
+                    <div class="tg-feed-item">
+                        <div class="absolute w-5 h-5 bg-gold-500 rounded-full left-[-11px] top-6 shadow-[0_0_15px_rgba(229,185,69,1)] border-2 border-black"></div>
+                        <div class="card-4d p-8 md:p-10 rounded-[30px] ml-6 relative">
+                            <span class="text-black bg-gold-gradient font-black px-5 py-2 rounded-xl absolute -top-4 left-6 shadow-lg tracking-wider">${p.date}</span>
+                            <p class="text-gray-200 mt-4 text-xl whitespace-pre-line leading-loose">${p.comment}</p>
+                            ${phtml}
+                        </div>
+                    </div>`;
+                ah += `
+                    <div class="card-red-4d p-6 rounded-2xl flex justify-between items-center gap-4">
+                        <div class="flex-grow">
+                            <span class="bg-red-900 text-white px-3 py-1 rounded text-xs font-bold">${p.date}</span>
+                            <p class="text-white text-lg mt-3 truncate max-w-2xl">${p.comment}</p>
+                        </div>
+                        <button onclick="reqDelete('past', '${p.id}')" class="btn-red-4d px-5 py-5 rounded-xl text-xl flex-shrink-0"><i class="fas fa-trash-alt"></i></button>
+                    </div>`;
+            });
+            if(games.length===0) uh = '<div class="card-4d p-12 text-center rounded-3xl"><i class="fas fa-box-open text-6xl text-gold-900 mb-4"></i><h3 class="text-2xl text-gold-500 font-cinzel font-bold">Hozircha bo\'sh</h3></div>';
+            uCon.innerHTML = uh; aCon.innerHTML = ah;
+        }
+
+        function renderUpcomingGames() {
+            const uCon = document.getElementById('render-upcoming-user'), aCon = document.getElementById('render-upcoming-admin');
+            let uh='', ah='';
+            if (state.upcomingGames.length === 0) {
+                uh = `<div class="col-span-full card-4d p-16 text-center rounded-[40px] border-dashed border-4 border-gold-900">
+                        <i class="far fa-calendar-times text-7xl text-gold-700 mb-6 animate-pulse"></i>
+                        <h3 class="text-4xl font-cinzel font-black text-gold-500 tracking-wider">Tez orada o'yin sanalari e'lon qilinadi</h3>
+                      </div>`;
+            } else {
+                state.upcomingGames.forEach(u => {
+                    uh += `
+                        <div class="card-4d p-10 rounded-3xl border-l-[6px] border-l-gold-500">
+                            <h4 class="font-black text-white text-3xl font-cinzel mb-6">${u.title}</h4>
+                            <div class="flex flex-col gap-5 mt-4 text-gray-200 text-lg">
+                                <span class="flex items-center gap-4 bg-black/50 p-4 rounded-xl border border-gold-900"><i class="far fa-clock text-gold-500 text-2xl"></i> <span class="font-bold">${u.date}</span></span>
+                                <span class="flex items-start gap-4 bg-black/50 p-4 rounded-xl border border-gold-900"><i class="fas fa-users-viewfinder text-gold-500 text-2xl mt-1"></i> <span>${u.participants}</span></span>
+                            </div>
+                        </div>`;
+                    ah += `
+                        <div class="card-red-4d p-6 rounded-2xl flex justify-between items-center gap-4">
+                            <div class="flex-grow"><h4 class="text-white font-black text-2xl mb-2">${u.title}</h4><p class="text-red-300 font-bold">${u.date}</p></div>
+                            <button onclick="reqDelete('upcoming', '${u.id}')" class="btn-red-4d px-5 py-5 rounded-xl text-xl"><i class="fas fa-trash-alt"></i></button>
+                        </div>`;
+                });
+            }
+            uCon.innerHTML = uh; aCon.innerHTML = ah;
+        }
+
+        function renderFacts() {
+            const uCon = document.getElementById('render-facts-user'), aCon = document.getElementById('render-facts-admin');
+            let uh='', ah='';
+            state.facts.forEach((f, idx) => {
+                let img = f.img ? `<img src="${f.img}" onclick="openImageViewer(this.src)" class="w-full h-56 object-cover rounded-2xl mt-6 cursor-zoom-in hover:opacity-90 border-2 border-gold-900 shadow-lg">` : '';
+                uh += `
+                    <div class="card-4d p-8 md:p-10 rounded-3xl flex flex-col sm:flex-row gap-6 items-start">
+                        <div class="text-4xl text-black bg-gold-gradient font-black font-cinzel w-20 h-20 flex items-center justify-center rounded-2xl flex-shrink-0 shadow-lg">${idx+1}</div>
+                        <div class="w-full">
+                            <h3 class="font-cinzel text-2xl font-black text-white mb-4 border-b border-gold-900 pb-2">${f.title}</h3>
+                            <p class="text-gray-300 text-lg leading-relaxed">${f.text}</p>
+                            ${img}
+                        </div>
+                    </div>`;
+                ah += `
+                    <div class="card-red-4d p-5 rounded-2xl flex justify-between items-start gap-4">
+                        <div class="flex-grow"><h4 class="text-white font-bold text-lg mb-2">${idx+1}. ${f.title}</h4><p class="text-red-300 text-sm line-clamp-2">${f.text}</p></div>
+                        <button onclick="reqDelete('fact', '${f.id}')" class="btn-red-4d p-4 rounded-xl flex-shrink-0"><i class="fas fa-trash-alt"></i></button>
+                    </div>`;
+            });
+            uCon.innerHTML = uh; aCon.innerHTML = ah;
+        }
+
+        function renderAbout() {
+            document.getElementById('render-about-user').innerHTML = state.about;
+            document.getElementById('adminAboutTextarea').value = state.about;
+        }
+
+        window.openModal = function(id) { 
+            const m = document.getElementById(id);
+            m.classList.remove('d-none');
+            // Formani tozalash (yangi qo'shish uchun doim toza bo'lsin)
+            const form = m.querySelector('form');
+            if(form) form.reset();
+        }
+        window.closeModal = function(id) { document.getElementById(id).classList.add('d-none'); }
+        
+        window.openImageViewer = function(src) {
+            document.getElementById('viewer-img').src = src;
+            document.getElementById('modal-image-viewer').classList.remove('d-none');
+        }
+
+        window.openAdminLogin = function() { openModal('modal-login'); }
+        window.verifyAdmin = function(e) {
+            e.preventDefault();
+            const em = document.getElementById('adminEmail').value.trim();
+            const pw = document.getElementById('adminPass').value.trim();
+            closeModal('modal-login');
+            if(em === 'ismatjonyusupov1@gmail.com' && pw === 'Ismatjon2003') { switchView('view-admin'); } 
+            else { setTimeout(() => window.showErrorModal('Xatolik!', 'Siz admin emassiz!'), 100); }
+        }
+
+        window.showErrorModal = function(title, msg) {
+            document.getElementById('error-title').innerText = title;
+            document.getElementById('error-msg-text').innerText = msg;
+            document.getElementById('modal-error').classList.remove('d-none');
+        }
+
+        let delTarget = { type: null, id: null };
+        window.reqDelete = function(type, id) { delTarget = { type, id }; openModal('modal-confirm'); }
+        document.getElementById('confirm-yes-btn').addEventListener('click', async () => {
+            const colMap = { 'member': 'members', 'past': 'pastGames', 'upcoming': 'upcomingGames', 'fact': 'facts' };
+            const c = colMap[delTarget.type];
+            try {
+                if(!currentUser) throw new Error("Tizimga ulanmagan!");
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', c, delTarget.id));
+            } catch(e) {
+                console.error(e);
+                window.showErrorModal("O'chirishda Xatolik", "Baza ruxsatnomasi (Rules) yopiq bo'lishi mumkin!");
+            }
+            closeModal('modal-confirm');
+        });
+
+        function resBase64(file) {
+            return new Promise((res, rej) => {
+                const r = new FileReader();
+                r.readAsDataURL(file);
+                r.onload = e => {
+                    const i = new Image(); i.src = e.target.result;
+                    i.onload = () => {
+                        const cv = document.createElement('canvas');
+                        // Limit size to prevent 1MB Firestore document limit
+                        let sz = 800 / i.width; if(sz>1) sz=1;
+                        cv.width = i.width*sz; cv.height = i.height*sz;
+                        cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);
+                        res(cv.toDataURL('image/jpeg', 0.65));
+                    };
+                };
+                r.onerror = e => rej(e);
+            });
+        }
+
+        window.saveMember = async function(e) {
+            e.preventDefault();
+            try { 
+                if(!currentUser) throw new Error("Firebase Auth: Tizimga ulanmagan!"); 
+                const f = document.getElementById('mem-photo');
+                const data = { name: document.getElementById('mem-name').value, age: parseInt(document.getElementById('mem-age').value), grade: document.getElementById('mem-grade').value, photo: f.files[0] ? await resBase64(f.files[0]) : '', createdAt: Date.now() };
+                await addDoc(getColRef('members'), data); 
+                closeModal('modal-member-form');
+            } catch(err) { 
+                console.error(err);
+                window.showErrorModal("Saqlashda Xatolik!", "Baza ruxsatnomasi (Rules) yopiq yoki ma'lumot hajmi katta.");
+            }
+        }
+
+        window.savePastGame = async function(e) {
+            e.preventDefault();
+            try { 
+                if(!currentUser) throw new Error("Firebase Auth: Tizimga ulanmagan!"); 
+                let photos = [];
+                for(let i=1; i<=5; i++) {
+                    const f = document.getElementById(`past-img-${i}`);
+                    if(f.files && f.files[0]) photos.push(await resBase64(f.files[0]));
+                }
+                const data = { date: document.getElementById('past-date').value, comment: document.getElementById('past-comment').value, photos, createdAt: Date.now() };
+                await addDoc(getColRef('pastGames'), data); 
+                closeModal('modal-past-form');
+            } catch(err) { 
+                console.error(err);
+                window.showErrorModal("Saqlashda Xatolik!", "Rasmlar hajmi juda katta yoki Baza ruxsatnomasi yopiq.");
+            }
+        }
+
+        window.saveUpcomingGame = async function(e) {
+            e.preventDefault();
+            try { 
+                if(!currentUser) throw new Error("Firebase Auth: Tizimga ulanmagan!"); 
+                const data = { title: document.getElementById('up-title').value, date: document.getElementById('up-date').value, participants: document.getElementById('up-participants').value, createdAt: Date.now() };
+                await addDoc(getColRef('upcomingGames'), data); 
+                closeModal('modal-upcoming-form');
+            } catch(err) { 
+                console.error(err);
+                window.showErrorModal("Saqlashda Xatolik!", "Baza ruxsatnomasi (Rules) yopiq bo'lishi mumkin.");
+            }
+        }
+
+        window.saveFact = async function(e) {
+            e.preventDefault();
+            try { 
+                if(!currentUser) throw new Error("Firebase Auth: Tizimga ulanmagan!"); 
+                const f = document.getElementById('fact-img');
+                const data = { title: document.getElementById('fact-title').value, text: document.getElementById('fact-text').value, img: f.files[0] ? await resBase64(f.files[0]) : '', createdAt: Date.now() };
+                await addDoc(getColRef('facts'), data); 
+                closeModal('modal-fact-form');
+            } catch(err) { 
+                console.error(err);
+                window.showErrorModal("Saqlashda Xatolik!", "Baza ruxsatnomasi (Rules) yopiq yoki rasm hajmi katta.");
+            }
+        }
+
+        window.saveAboutText = async function(e) {
+            e.preventDefault();
+            try { 
+                if(!currentUser) throw new Error("Firebase Auth: Tizimga ulanmagan!"); 
+                const txt = document.getElementById('adminAboutTextarea').value;
+                await setDoc(doc(db,'artifacts',appId,'public','data','aboutInfo','mainText'), {text:txt}); 
+                e.target.classList.add('border-green-500'); setTimeout(()=>e.target.classList.remove('border-green-500'),1000);
+            } catch(err) { 
+                console.error(err);
+                window.showErrorModal("Saqlashda Xatolik!", "Baza ruxsatnomasi (Rules) yopiq bo'lishi mumkin.");
+            }
+        }
+
+        window.onload = function() {
+            renderAll();
+            setTimeout(() => {
+                const sp = document.getElementById('splash-screen');
+                if (sp) { sp.style.opacity = '0'; setTimeout(() => sp.classList.add('d-none'), 800); }
+            }, 7000);
+        };
+    </script>
+</body>
+</html>
